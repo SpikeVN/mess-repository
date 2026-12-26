@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chữ ký email CTE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+        a,
+        hr {
+            color: inherit
+        }
+
+        progress,
+        sub,
+        sup {
+            vertical-align: baseline
+        }
+
+        blockquote,
+        body,
+        dd,
+        dl,
+        fieldset,
+        figure,
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        hr,
+        menu,
+        ol,
+        p,
+        pre,
+        ul {
+            margin: 0
+        }
+
+        fieldset,
+        legend,
+        menu,
+        ol,
+        ul {
+            padding: 0
+        }
+
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+            border-width: 0;
+            border-style: solid
+        }
+
+        html {
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
+            -moz-tab-size: 4;
+            tab-size: 4;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"
+        }
+
+        body {
+            line-height: inherit
+        }
+
+        hr {
+            height: 0;
+            border-top-width: 1px
+        }
+
+        abbr:where([title]) {
+            text-decoration: underline dotted
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-size: inherit;
+            font-weight: inherit
+        }
+
+        a {
+            text-decoration: inherit
+        }
+
+        b,
+        strong {
+            font-weight: bolder
+        }
+
+        code,
+        kbd,
+        pre,
+        samp {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 1em
+        }
+
+        small {
+            font-size: 80%
+        }
+
+        sub,
+        sup {
+            font-size: 75%;
+            line-height: 0;
+            position: relative
+        }
+
+        sub {
+            bottom: -.25em
+        }
+
+        sup {
+            top: -.5em
+        }
+
+        table {
+            text-indent: 0;
+            border-color: inherit;
+            border-collapse: collapse
+        }
+
+        button,
+        input,
+        optgroup,
+        select,
+        textarea {
+            font-family: inherit;
+            font-size: 100%;
+            font-weight: inherit;
+            line-height: inherit;
+            color: inherit;
+            margin: 0;
+            padding: 0
+        }
+
+        button,
+        select {
+            text-transform: none
+        }
+
+        [type=button],
+        [type=reset],
+        [type=submit],
+        button {
+            -webkit-appearance: button;
+            background-color: transparent;
+            background-image: none
+        }
+
+        :-moz-focusring {
+            outline: auto
+        }
+
+        :-moz-ui-invalid {
+            box-shadow: none
+        }
+
+        ::-webkit-inner-spin-button,
+        ::-webkit-outer-spin-button {
+            height: auto
+        }
+
+        [type=search] {
+            -webkit-appearance: textfield;
+            outline-offset: -2px
+        }
+
+        ::-webkit-search-decoration {
+            -webkit-appearance: none
+        }
+
+        ::-webkit-file-upload-button {
+            -webkit-appearance: button;
+            font: inherit
+        }
+
+        summary {
+            display: list-item
+        }
+
+        menu,
+        ol,
+        ul {
+            list-style: none
+        }
+
+        textarea {
+            resize: vertical
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            opacity: 1
+        }
+
+        [role=button],
+        button {
+            cursor: pointer
+        }
+
+        :disabled {
+            cursor: default
+        }
+
+        audio,
+        canvas,
+        embed,
+        iframe,
+        img,
+        object,
+        svg,
+        video {
+            display: block;
+            vertical-align: middle
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            height: auto
+        }
+
+        [hidden] {
+            display: none
+        }
+    </style>
+    <style>
+        body {
+            font-family: "Work Sans", sans-serif;
+            padding-left: 2rem;
+            padding-right: 2rem;
+            letter-spacing: -2%;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        /* Placeholder styling */
+        .clean-input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* Smooth, accessible focus ring */
+        .clean-input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+        }
+    </style>
+
+</head>
+
+<body>
+    <div style="width: 100%; display: flex; flex-direction: column; align-items: center; margin-top: 2rem;">
+        <div style="width: fit-content;">
+            <svg width="252" height="76" viewBox="0 0 252 76" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g clip-path="url(#clip0_19_70)">
+                    <path
+                        d="M13.641 0H0V76H13.641H27.8049V62.359H13.641V13.641H31.1795V76H44.8205V13.641H62.359V31.1795H50.6667V44.8205H62.359V62.359H48.1951V76H62.359H76V13.641V0H13.641Z"
+                        fill="#041540" />
+                </g>
+                <path
+                    d="M104.14 21.2C102.913 21.2 101.84 20.9867 100.92 20.56C100.013 20.12 99.2533 19.54 98.64 18.82C98.0267 18.0867 97.5667 17.2667 97.26 16.36C96.9533 15.4533 96.8 14.5267 96.8 13.58C96.8 12.6467 96.9533 11.7267 97.26 10.82C97.5667 9.91333 98.0267 9.1 98.64 8.38C99.2533 7.64667 100.013 7.06667 100.92 6.64C101.84 6.21333 102.913 6 104.14 6C105.167 6 106.04 6.13333 106.76 6.4C107.493 6.65333 108.1 6.98667 108.58 7.4C109.073 7.8 109.467 8.23333 109.76 8.7C110.067 9.15333 110.293 9.58667 110.44 10C110.587 10.4 110.68 10.7333 110.72 11C110.773 11.2533 110.8 11.38 110.8 11.38H107.74C107.74 11.38 107.713 11.2933 107.66 11.12C107.62 10.9333 107.533 10.7133 107.4 10.46C107.267 10.1933 107.067 9.93333 106.8 9.68C106.547 9.42667 106.2 9.21333 105.76 9.04C105.333 8.85333 104.8 8.76 104.16 8.76C103.24 8.76 102.467 9 101.84 9.48C101.227 9.94667 100.76 10.5467 100.44 11.28C100.133 12.0133 99.98 12.78 99.98 13.58C99.98 14.38 100.133 15.1533 100.44 15.9C100.76 16.6333 101.227 17.24 101.84 17.72C102.467 18.1867 103.24 18.42 104.16 18.42C104.8 18.42 105.333 18.3333 105.76 18.16C106.2 17.9867 106.547 17.7733 106.8 17.52C107.067 17.2533 107.267 16.9933 107.4 16.74C107.533 16.4733 107.62 16.2533 107.66 16.08C107.713 15.9067 107.74 15.82 107.74 15.82H110.8C110.8 15.82 110.773 15.9533 110.72 16.22C110.68 16.4733 110.587 16.8067 110.44 17.22C110.293 17.62 110.067 18.0533 109.76 18.52C109.467 18.9733 109.073 19.4067 108.58 19.82C108.1 20.22 107.493 20.5533 106.76 20.82C106.04 21.0733 105.167 21.2 104.14 21.2ZM112.765 21V6.2H115.845V18.32H123.085V21H112.765ZM131.437 21.2C130.357 21.2 129.357 20.9933 128.437 20.58C127.53 20.1667 126.797 19.5267 126.237 18.66C125.69 17.7933 125.417 16.6667 125.417 15.28V6.2H128.497V15.28C128.497 16.1333 128.737 16.8533 129.217 17.44C129.697 18.0133 130.437 18.3 131.437 18.3C132.437 18.3 133.17 18.0133 133.637 17.44C134.117 16.8533 134.357 16.1333 134.357 15.28V6.2H137.457V15.28C137.457 16.6667 137.177 17.7933 136.617 18.66C136.07 19.5267 135.337 20.1667 134.417 20.58C133.497 20.9933 132.504 21.2 131.437 21.2ZM139.983 21V6.2H146.823C147.783 6.2 148.589 6.36667 149.243 6.7C149.909 7.03333 150.416 7.48 150.763 8.04C151.109 8.58667 151.283 9.19333 151.283 9.86C151.283 10.5133 151.163 11.06 150.923 11.5C150.683 11.9267 150.389 12.2733 150.043 12.54C149.709 12.7933 149.383 12.9667 149.063 13.06V13.22C149.423 13.3 149.823 13.4733 150.263 13.74C150.703 14.0067 151.083 14.3867 151.403 14.88C151.723 15.3733 151.883 16.0133 151.883 16.8C151.883 17.4933 151.716 18.16 151.383 18.8C151.063 19.44 150.536 19.9667 149.803 20.38C149.083 20.7933 148.143 21 146.983 21H139.983ZM146.303 8.78H143.063V12.22H146.303C146.996 12.22 147.503 12.0533 147.823 11.72C148.143 11.3867 148.303 10.98 148.303 10.5C148.303 10.0333 148.143 9.63333 147.823 9.3C147.503 8.95333 146.996 8.78 146.303 8.78ZM146.543 14.58H143.063V18.42H146.543C147.329 18.42 147.896 18.2333 148.243 17.86C148.603 17.4733 148.783 17.0133 148.783 16.48C148.783 15.96 148.603 15.5133 148.243 15.14C147.896 14.7667 147.329 14.58 146.543 14.58ZM165.292 21.2C164.065 21.2 162.985 20.9867 162.052 20.56C161.118 20.12 160.332 19.54 159.692 18.82C159.065 18.0867 158.592 17.2667 158.272 16.36C157.965 15.4533 157.812 14.5267 157.812 13.58C157.812 12.6333 157.965 11.7133 158.272 10.82C158.592 9.91333 159.065 9.1 159.692 8.38C160.332 7.66 161.118 7.08667 162.052 6.66C162.985 6.22 164.065 6 165.292 6C166.532 6 167.618 6.22 168.552 6.66C169.485 7.08667 170.265 7.66 170.892 8.38C171.518 9.1 171.985 9.91333 172.292 10.82C172.612 11.7133 172.772 12.6333 172.772 13.58C172.772 14.5267 172.612 15.4533 172.292 16.36C171.985 17.2667 171.518 18.0867 170.892 18.82C170.265 19.54 169.485 20.12 168.552 20.56C167.618 20.9867 166.532 21.2 165.292 21.2ZM165.292 18.42C166.225 18.42 167.012 18.1867 167.652 17.72C168.292 17.2533 168.772 16.6533 169.092 15.92C169.412 15.1733 169.572 14.3933 169.572 13.58C169.572 12.7667 169.412 11.9933 169.092 11.26C168.772 10.5267 168.292 9.92667 167.652 9.46C167.012 8.99333 166.225 8.76 165.292 8.76C164.358 8.76 163.572 8.99333 162.932 9.46C162.305 9.92667 161.832 10.5267 161.512 11.26C161.192 11.9933 161.032 12.7667 161.032 13.58C161.032 14.3933 161.192 15.1733 161.512 15.92C161.832 16.6533 162.305 17.2533 162.932 17.72C163.572 18.1867 164.358 18.42 165.292 18.42ZM174.734 21V6.2H185.074V8.88H177.814V12.76H184.154V15.34H177.814V21H174.734ZM101.32 44V31.88H96.78V29.2H108.94V31.88H104.4V44H101.32ZM110.871 44V29.2H121.071V31.88H113.951V35.2H120.151V37.78H113.951V41.32H121.171V44H110.871ZM130.049 44.2C128.822 44.2 127.749 43.9867 126.829 43.56C125.922 43.12 125.162 42.54 124.549 41.82C123.935 41.0867 123.475 40.2667 123.169 39.36C122.862 38.4533 122.709 37.5267 122.709 36.58C122.709 35.6467 122.862 34.7267 123.169 33.82C123.475 32.9133 123.935 32.1 124.549 31.38C125.162 30.6467 125.922 30.0667 126.829 29.64C127.749 29.2133 128.822 29 130.049 29C131.075 29 131.949 29.1333 132.669 29.4C133.402 29.6533 134.009 29.9867 134.489 30.4C134.982 30.8 135.375 31.2333 135.669 31.7C135.975 32.1533 136.202 32.5867 136.349 33C136.495 33.4 136.589 33.7333 136.629 34C136.682 34.2533 136.709 34.38 136.709 34.38H133.649C133.649 34.38 133.622 34.2933 133.569 34.12C133.529 33.9333 133.442 33.7133 133.309 33.46C133.175 33.1933 132.975 32.9333 132.709 32.68C132.455 32.4267 132.109 32.2133 131.669 32.04C131.242 31.8533 130.709 31.76 130.069 31.76C129.149 31.76 128.375 32 127.749 32.48C127.135 32.9467 126.669 33.5467 126.349 34.28C126.042 35.0133 125.889 35.78 125.889 36.58C125.889 37.38 126.042 38.1533 126.349 38.9C126.669 39.6333 127.135 40.24 127.749 40.72C128.375 41.1867 129.149 41.42 130.069 41.42C130.709 41.42 131.242 41.3333 131.669 41.16C132.109 40.9867 132.455 40.7733 132.709 40.52C132.975 40.2533 133.175 39.9933 133.309 39.74C133.442 39.4733 133.529 39.2533 133.569 39.08C133.622 38.9067 133.649 38.82 133.649 38.82H136.709C136.709 38.82 136.682 38.9533 136.629 39.22C136.589 39.4733 136.495 39.8067 136.349 40.22C136.202 40.62 135.975 41.0533 135.669 41.52C135.375 41.9733 134.982 42.4067 134.489 42.82C134.009 43.22 133.402 43.5533 132.669 43.82C131.949 44.0733 131.075 44.2 130.049 44.2ZM138.674 44V29.2H141.754V35.1H147.514V29.2H150.594V44H147.514V37.78H141.754V44H138.674ZM153.123 44V29.2H155.943L162.323 38.64V29.2H165.382V44H162.522L156.183 34.82V44H153.123ZM174.823 44.2C173.596 44.2 172.516 43.9867 171.583 43.56C170.65 43.12 169.863 42.54 169.223 41.82C168.596 41.0867 168.123 40.2667 167.803 39.36C167.496 38.4533 167.343 37.5267 167.343 36.58C167.343 35.6333 167.496 34.7133 167.803 33.82C168.123 32.9133 168.596 32.1 169.223 31.38C169.863 30.66 170.65 30.0867 171.583 29.66C172.516 29.22 173.596 29 174.823 29C176.063 29 177.15 29.22 178.083 29.66C179.016 30.0867 179.796 30.66 180.423 31.38C181.05 32.1 181.516 32.9133 181.823 33.82C182.143 34.7133 182.303 35.6333 182.303 36.58C182.303 37.5267 182.143 38.4533 181.823 39.36C181.516 40.2667 181.05 41.0867 180.423 41.82C179.796 42.54 179.016 43.12 178.083 43.56C177.15 43.9867 176.063 44.2 174.823 44.2ZM174.823 41.42C175.756 41.42 176.543 41.1867 177.183 40.72C177.823 40.2533 178.303 39.6533 178.623 38.92C178.943 38.1733 179.103 37.3933 179.103 36.58C179.103 35.7667 178.943 34.9933 178.623 34.26C178.303 33.5267 177.823 32.9267 177.183 32.46C176.543 31.9933 175.756 31.76 174.823 31.76C173.89 31.76 173.103 31.9933 172.463 32.46C171.836 32.9267 171.363 33.5267 171.043 34.26C170.723 34.9933 170.563 35.7667 170.563 36.58C170.563 37.3933 170.723 38.1733 171.043 38.92C171.363 39.6533 171.836 40.2533 172.463 40.72C173.103 41.1867 173.89 41.42 174.823 41.42ZM184.265 44V29.2H187.345V41.32H194.585V44H184.265ZM202.919 44.2C201.692 44.2 200.612 43.9867 199.679 43.56C198.746 43.12 197.959 42.54 197.319 41.82C196.692 41.0867 196.219 40.2667 195.899 39.36C195.592 38.4533 195.439 37.5267 195.439 36.58C195.439 35.6333 195.592 34.7133 195.899 33.82C196.219 32.9133 196.692 32.1 197.319 31.38C197.959 30.66 198.746 30.0867 199.679 29.66C200.612 29.22 201.692 29 202.919 29C204.159 29 205.246 29.22 206.179 29.66C207.112 30.0867 207.892 30.66 208.519 31.38C209.146 32.1 209.612 32.9133 209.919 33.82C210.239 34.7133 210.399 35.6333 210.399 36.58C210.399 37.5267 210.239 38.4533 209.919 39.36C209.612 40.2667 209.146 41.0867 208.519 41.82C207.892 42.54 207.112 43.12 206.179 43.56C205.246 43.9867 204.159 44.2 202.919 44.2ZM202.919 41.42C203.852 41.42 204.639 41.1867 205.279 40.72C205.919 40.2533 206.399 39.6533 206.719 38.92C207.039 38.1733 207.199 37.3933 207.199 36.58C207.199 35.7667 207.039 34.9933 206.719 34.26C206.399 33.5267 205.919 32.9267 205.279 32.46C204.639 31.9933 203.852 31.76 202.919 31.76C201.986 31.76 201.199 31.9933 200.559 32.46C199.932 32.9267 199.459 33.5267 199.139 34.26C198.819 34.9933 198.659 35.7667 198.659 36.58C198.659 37.3933 198.819 38.1733 199.139 38.92C199.459 39.6533 199.932 40.2533 200.559 40.72C201.199 41.1867 201.986 41.42 202.919 41.42ZM219.242 44.2C218.002 44.2 216.915 43.9867 215.982 43.56C215.048 43.1333 214.268 42.56 213.642 41.84C213.028 41.1067 212.568 40.2933 212.262 39.4C211.955 38.4933 211.802 37.5667 211.802 36.62C211.802 35.6733 211.955 34.7467 212.262 33.84C212.582 32.9333 213.048 32.12 213.662 31.4C214.288 30.6667 215.075 30.0867 216.022 29.66C216.968 29.22 218.075 29 219.342 29C220.328 29 221.175 29.1267 221.882 29.38C222.602 29.62 223.202 29.94 223.682 30.34C224.162 30.7267 224.542 31.14 224.822 31.58C225.115 32.02 225.335 32.44 225.482 32.84C225.642 33.2267 225.742 33.5467 225.782 33.8C225.835 34.04 225.862 34.16 225.862 34.16H222.802C222.802 34.16 222.762 34.04 222.682 33.8C222.602 33.56 222.442 33.28 222.202 32.96C221.962 32.6267 221.608 32.34 221.142 32.1C220.688 31.8467 220.088 31.72 219.342 31.72C218.368 31.72 217.555 31.96 216.902 32.44C216.262 32.9067 215.775 33.5133 215.442 34.26C215.122 34.9933 214.962 35.76 214.962 36.56C214.962 37.3867 215.128 38.18 215.462 38.94C215.795 39.6867 216.282 40.3 216.922 40.78C217.575 41.2467 218.388 41.48 219.362 41.48C220.428 41.48 221.268 41.2067 221.882 40.66C222.508 40.1133 222.882 39.3733 223.002 38.44H219.162V36.02H226.042V37.16C226.042 38.7067 225.742 40.0067 225.142 41.06C224.555 42.1 223.748 42.8867 222.722 43.42C221.708 43.94 220.548 44.2 219.242 44.2ZM232.242 44V38.94L227.042 29.2H230.422L233.782 35.78L237.142 29.2H240.522L235.322 38.94V44H232.242ZM97.36 67V52.2H100.44V67H97.36ZM102.961 67V52.2H105.781L112.161 61.64V52.2H115.221V67H112.361L106.021 57.82V67H102.961ZM122.151 67V52.2H132.351V54.88H125.231V58.2H131.431V60.78H125.231V64.32H132.451V67H122.151ZM141.328 67.2C140.102 67.2 139.028 66.9867 138.108 66.56C137.202 66.12 136.442 65.54 135.828 64.82C135.215 64.0867 134.755 63.2667 134.448 62.36C134.142 61.4533 133.988 60.5267 133.988 59.58C133.988 58.6467 134.142 57.7267 134.448 56.82C134.755 55.9133 135.215 55.1 135.828 54.38C136.442 53.6467 137.202 53.0667 138.108 52.64C139.028 52.2133 140.102 52 141.328 52C142.355 52 143.228 52.1333 143.948 52.4C144.682 52.6533 145.288 52.9867 145.768 53.4C146.262 53.8 146.655 54.2333 146.948 54.7C147.255 55.1533 147.482 55.5867 147.628 56C147.775 56.4 147.868 56.7333 147.908 57C147.962 57.2533 147.988 57.38 147.988 57.38H144.928C144.928 57.38 144.902 57.2933 144.848 57.12C144.808 56.9333 144.722 56.7133 144.588 56.46C144.455 56.1933 144.255 55.9333 143.988 55.68C143.735 55.4267 143.388 55.2133 142.948 55.04C142.522 54.8533 141.988 54.76 141.348 54.76C140.428 54.76 139.655 55 139.028 55.48C138.415 55.9467 137.948 56.5467 137.628 57.28C137.322 58.0133 137.168 58.78 137.168 59.58C137.168 60.38 137.322 61.1533 137.628 61.9C137.948 62.6333 138.415 63.24 139.028 63.72C139.655 64.1867 140.428 64.42 141.348 64.42C141.988 64.42 142.522 64.3333 142.948 64.16C143.388 63.9867 143.735 63.7733 143.988 63.52C144.255 63.2533 144.455 62.9933 144.588 62.74C144.722 62.4733 144.808 62.2533 144.848 62.08C144.902 61.9067 144.928 61.82 144.928 61.82H147.988C147.988 61.82 147.962 61.9533 147.908 62.22C147.868 62.4733 147.775 62.8067 147.628 63.22C147.482 63.62 147.255 64.0533 146.948 64.52C146.655 64.9733 146.262 65.4067 145.768 65.82C145.288 66.22 144.682 66.5533 143.948 66.82C143.228 67.0733 142.355 67.2 141.328 67.2ZM156.874 67.2C155.647 67.2 154.567 66.9867 153.634 66.56C152.7 66.12 151.914 65.54 151.274 64.82C150.647 64.0867 150.174 63.2667 149.854 62.36C149.547 61.4533 149.394 60.5267 149.394 59.58C149.394 58.6333 149.547 57.7133 149.854 56.82C150.174 55.9133 150.647 55.1 151.274 54.38C151.914 53.66 152.7 53.0867 153.634 52.66C154.567 52.22 155.647 52 156.874 52C158.114 52 159.2 52.22 160.134 52.66C161.067 53.0867 161.847 53.66 162.474 54.38C163.1 55.1 163.567 55.9133 163.874 56.82C164.194 57.7133 164.354 58.6333 164.354 59.58C164.354 60.5267 164.194 61.4533 163.874 62.36C163.567 63.2667 163.1 64.0867 162.474 64.82C161.847 65.54 161.067 66.12 160.134 66.56C159.2 66.9867 158.114 67.2 156.874 67.2ZM156.874 64.42C157.807 64.42 158.594 64.1867 159.234 63.72C159.874 63.2533 160.354 62.6533 160.674 61.92C160.994 61.1733 161.154 60.3933 161.154 59.58C161.154 58.7667 160.994 57.9933 160.674 57.26C160.354 56.5267 159.874 55.9267 159.234 55.46C158.594 54.9933 157.807 54.76 156.874 54.76C155.94 54.76 155.154 54.9933 154.514 55.46C153.887 55.9267 153.414 56.5267 153.094 57.26C152.774 57.9933 152.614 58.7667 152.614 59.58C152.614 60.3933 152.774 61.1733 153.094 61.92C153.414 62.6533 153.887 63.2533 154.514 63.72C155.154 64.1867 155.94 64.42 156.874 64.42ZM166.316 67V52.2H169.136L175.516 61.64V52.2H178.576V67H175.716L169.376 57.82V67H166.316ZM188.017 67.2C186.79 67.2 185.71 66.9867 184.777 66.56C183.843 66.12 183.057 65.54 182.417 64.82C181.79 64.0867 181.317 63.2667 180.997 62.36C180.69 61.4533 180.537 60.5267 180.537 59.58C180.537 58.6333 180.69 57.7133 180.997 56.82C181.317 55.9133 181.79 55.1 182.417 54.38C183.057 53.66 183.843 53.0867 184.777 52.66C185.71 52.22 186.79 52 188.017 52C189.257 52 190.343 52.22 191.277 52.66C192.21 53.0867 192.99 53.66 193.617 54.38C194.243 55.1 194.71 55.9133 195.017 56.82C195.337 57.7133 195.497 58.6333 195.497 59.58C195.497 60.5267 195.337 61.4533 195.017 62.36C194.71 63.2667 194.243 64.0867 193.617 64.82C192.99 65.54 192.21 66.12 191.277 66.56C190.343 66.9867 189.257 67.2 188.017 67.2ZM188.017 64.42C188.95 64.42 189.737 64.1867 190.377 63.72C191.017 63.2533 191.497 62.6533 191.817 61.92C192.137 61.1733 192.297 60.3933 192.297 59.58C192.297 58.7667 192.137 57.9933 191.817 57.26C191.497 56.5267 191.017 55.9267 190.377 55.46C189.737 54.9933 188.95 54.76 188.017 54.76C187.083 54.76 186.297 54.9933 185.657 55.46C185.03 55.9267 184.557 56.5267 184.237 57.26C183.917 57.9933 183.757 58.7667 183.757 59.58C183.757 60.3933 183.917 61.1733 184.237 61.92C184.557 62.6533 185.03 63.2533 185.657 63.72C186.297 64.1867 187.083 64.42 188.017 64.42ZM197.459 67V52.2H201.619L204.999 59.82L208.479 52.2H212.499V67H209.459V56.92L206.419 63.54H203.559L200.499 56.88V67H197.459ZM215.013 67V52.2H218.093V67H215.013ZM227.394 67.2C226.167 67.2 225.094 66.9867 224.174 66.56C223.267 66.12 222.507 65.54 221.894 64.82C221.281 64.0867 220.821 63.2667 220.514 62.36C220.207 61.4533 220.054 60.5267 220.054 59.58C220.054 58.6467 220.207 57.7267 220.514 56.82C220.821 55.9133 221.281 55.1 221.894 54.38C222.507 53.6467 223.267 53.0667 224.174 52.64C225.094 52.2133 226.167 52 227.394 52C228.421 52 229.294 52.1333 230.014 52.4C230.747 52.6533 231.354 52.9867 231.834 53.4C232.327 53.8 232.721 54.2333 233.014 54.7C233.321 55.1533 233.547 55.5867 233.694 56C233.841 56.4 233.934 56.7333 233.974 57C234.027 57.2533 234.054 57.38 234.054 57.38H230.994C230.994 57.38 230.967 57.2933 230.914 57.12C230.874 56.9333 230.787 56.7133 230.654 56.46C230.521 56.1933 230.321 55.9333 230.054 55.68C229.801 55.4267 229.454 55.2133 229.014 55.04C228.587 54.8533 228.054 54.76 227.414 54.76C226.494 54.76 225.721 55 225.094 55.48C224.481 55.9467 224.014 56.5467 223.694 57.28C223.387 58.0133 223.234 58.78 223.234 59.58C223.234 60.38 223.387 61.1533 223.694 61.9C224.014 62.6333 224.481 63.24 225.094 63.72C225.721 64.1867 226.494 64.42 227.414 64.42C228.054 64.42 228.587 64.3333 229.014 64.16C229.454 63.9867 229.801 63.7733 230.054 63.52C230.321 63.2533 230.521 62.9933 230.654 62.74C230.787 62.4733 230.874 62.2533 230.914 62.08C230.967 61.9067 230.994 61.82 230.994 61.82H234.054C234.054 61.82 234.027 61.9533 233.974 62.22C233.934 62.4733 233.841 62.8067 233.694 63.22C233.547 63.62 233.321 64.0533 233.014 64.52C232.721 64.9733 232.327 65.4067 231.834 65.82C231.354 66.22 230.747 66.5533 230.014 66.82C229.294 67.0733 228.421 67.2 227.394 67.2ZM241.539 67.2C240.579 67.2 239.759 67.0867 239.079 66.86C238.413 66.62 237.853 66.32 237.399 65.96C236.959 65.5867 236.606 65.2 236.339 64.8C236.073 64.3867 235.873 64 235.739 63.64C235.619 63.2667 235.539 62.9667 235.499 62.74C235.473 62.5 235.459 62.38 235.459 62.38H238.579C238.579 62.38 238.606 62.4933 238.659 62.72C238.726 62.9467 238.859 63.2133 239.059 63.52C239.259 63.8133 239.566 64.0733 239.979 64.3C240.393 64.5133 240.953 64.62 241.659 64.62C242.526 64.62 243.166 64.44 243.579 64.08C243.993 63.7067 244.199 63.2667 244.199 62.76C244.199 62.3067 244.039 61.9467 243.719 61.68C243.413 61.4133 242.933 61.2133 242.279 61.08L240.299 60.7C239.499 60.5533 238.753 60.32 238.059 60C237.379 59.68 236.826 59.24 236.399 58.68C235.973 58.1067 235.759 57.3733 235.759 56.48C235.759 55.5733 235.986 54.7867 236.439 54.12C236.893 53.44 237.526 52.92 238.339 52.56C239.166 52.1867 240.133 52 241.239 52C242.279 52 243.139 52.1533 243.819 52.46C244.513 52.7533 245.059 53.12 245.459 53.56C245.873 53.9867 246.173 54.42 246.359 54.86C246.559 55.3 246.686 55.6667 246.739 55.96C246.806 56.2533 246.839 56.4 246.839 56.4H243.799C243.799 56.4 243.773 56.3067 243.719 56.12C243.679 55.9333 243.573 55.72 243.399 55.48C243.226 55.24 242.959 55.0267 242.599 54.84C242.253 54.6533 241.773 54.56 241.159 54.56C240.319 54.56 239.713 54.7467 239.339 55.12C238.966 55.48 238.779 55.8733 238.779 56.3C238.779 56.74 238.966 57.08 239.339 57.32C239.713 57.56 240.199 57.74 240.799 57.86L242.899 58.28C243.699 58.4267 244.433 58.6733 245.099 59.02C245.766 59.3667 246.293 59.8333 246.679 60.42C247.079 60.9933 247.279 61.7067 247.279 62.56C247.279 63.44 247.059 64.2333 246.619 64.94C246.179 65.6333 245.533 66.1867 244.679 66.6C243.826 67 242.779 67.2 241.539 67.2Z"
+                    fill="#041540" />
+                <defs>
+                    <clipPath id="clip0_19_70">
+                        <rect width="76" height="76" fill="white" />
+                    </clipPath>
+                </defs>
+            </svg>
+        </div>
+
+    </div>
+
+    <div style="width: 100%; display: flex; flex-direction: column;margin-top: 2rem;margin-bottom: 2rem;gap: 1rem;">
+        <h3>Nhập thông tin vào dưới đây để lấy chữ ký email của bạn.</h3>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <input id="signature-name-input" type="text" placeholder="Họ và tên">
+            <input id="signature-role-input" type="text" placeholder="Chức vụ">
+            <input id="signature-email-input" type="email" placeholder="Địa chỉ email">
+            <input id="signature-phone-input" type="tel" placeholder="Số điện thoại">
+        </div>
+    </div>
+
+    <div style="font-family: Inter, 'SF Pro Text', 'SF Pro Display', sans-serif;">
+        <tbody>
+            <tr style="width:100%">
+                <td>
+                    <div style="padding:16px 24px 16px 24px">
+                        <table align="center" width="100%" cellpadding="0" border="0"
+                            style="table-layout:fixed;border-collapse:collapse">
+                            <tbody style="width:100%">
+                                <tr style="width:100%">
+                                    <td
+                                        style="box-sizing:content-box;vertical-align:top;padding-left:0;padding-right:12px;width:60px">
+                                        <div style="padding:0px 0px 0px 0px"><a href="https://www.facebook.com/cteftu"
+                                                style="text-decoration:none" target="_blank"><img
+                                                    alt="Club of Technology in Economics logo"
+                                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAACt0lEQVR4Xu3bMW5TQRSF4bkJHURCCBc0LIQCXLAYtoBoQaJmOVQWFdugCpJ7qoRBkaLpzlGuMuN5jP+ve69JwtX5nSLEk92+FiwrOPDaOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiBh24/iwlDu1xsFrLh4jyvL3ooJb6J0p8ay9Gq/VNiXjbnjsZdODy9eZ4+NieBrt8+e5XRLxuLzqopfy+PR5etReDXez2ny5K+dxedMKBBQ7sseAkFmyQaI1ECyTaI9FJJNog0RqJFki0R6KTSLRBojUSLZBoj0QnkWiDRGskWiDRHolOItEGidZItECiPRKdRKINEq2RaIFEeyQ6iUQbJFoj0QKJ9kh0Eok2SLRGogUS7ZHoJBJtzEz03ddu38jjPIuIF+2pExItPDTRg/5vVzccWODA3tl8BrPgE5j5GcyBT4ADa3wGC3wGe3wGbwQLFliwx4I3ggULLNhjwRvBggUW7LHgjWDBAgv2WPBGsGCBBXsseCNYsMCCPRa8ESxYYMHe2Sz4cre/bj/141xFKU/bUycsWHjognvhz2aNmX/R0QsHNjiwRqIFEu2dzS9ZvZBog0RrJFog0R6JTiLRBonWSLRAoj0SnUSiDRKtkWiBRHskOolEGyRaI9ECifZIdBKJNki0RqIFEu2R6CQSbZBojUQLJNoj0Ukk2iDRGokWSLRHopNItEGitSGJrrX+qBHf24uO/h4PX9rDvVMe+G5p7Qt3FLXuI+J9e9HJkAOPdHM8RHu4d8oD/2//XhxYUL9kceDBWHAOCxZY8CQsOIcFCyx4Ehacw4IFFjwJC85hwQILnoQF57BggQVPwoJzWLDAgidhwTksWGDBk7DgHBYssOBJWHAOCxZY8CQsOOcfET/U9dFSW2oAAAAASUVORK5CYII="
+                                                    width="120"
+                                                    style="width:120px;height:auto;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%"></a>
+                                        </div>
+                                    </td>
+                                    <td
+                                        style="box-sizing:content-box;vertical-align:top;padding-left:12px;padding-right:0;width:200px">
+                                        <h2
+                                            style="color:#041540;font-weight:bold;margin:0;font-family:Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, serif;font-size:24px;padding:0px 24px 0px 24px">
+                                        </h2>
+                                        <div id="signature-name"
+                                            style="color:#041540;font-size:24px;font-family:&quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, &quot;URW Palladio L&quot;, P052, serif;font-weight:bold;padding:0px 0px 0px 0px">
+                                        </div>
+                                        <div id="signature-role"
+                                            style="color:#041540;font-family:&quot;Helvetica Neue&quot;, &quot;Arial Nova&quot;, &quot;Nimbus Sans&quot;, Arial, sans-serif;font-weight:bold;padding:0px 0px 0px 0px">
+                                        </div>
+                                        <div style="color:#000000;font-weight:normal;padding:4px 0px 0px 0px"> Club
+                                            of Technology in Economics <br>
+                                            Foreign Trade University </div>
+                                        <div style="padding:8px 0px 8px 0px">
+                                            <hr style="width:100%;border:none;border-top:1px solid #CCCCCC;margin:0">
+                                        </div>
+                                        <div style="padding:0px 0px 0px 0px">
+                                            <table align="center" width="100%" cellpadding="0" border="0"
+                                                style="table-layout:fixed;border-collapse:collapse">
+                                                <tbody style="width:100%">
+                                                    <tr style="width:100%">
+                                                        <td
+                                                            style="box-sizing:content-box;vertical-align:middle;padding-left:0;padding-right:8px;width:16px">
+                                                            <div style="padding:0px 0px 0px 0px">
+                                                                <img alt="Email icon"
+                                                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABu0lEQVQ4T6WTvWsUQRyGn3d29zYBTUDuksaACP4B1orecYWQysJgbMQijZVNME3A+JEioDZRRC1SmSZqIyKiyV2njUVsbKwkEcxHEVH07nbnJ+ddFoKXS8CnGYZ532cYZkb8J2oNU47+t/3Eca4134OIhNV0C6qJYCQXFdYvG1wCegHLgrthpIgXSYMZhQOlE5gtGLx2xrIhlwU7IMybsyFMFw3GFeRPX5D0EHEjydXus/LuV5buSDEM8pyTeIA0qyBfHJWYA/OY3shsurFZ+gBTPuu0iQunjiW4q81zgx1EurktuAs2iziLcRi4l0R6zNfqxt9moXgggvMGE2AGmjMYk+zJtuC2UzBch2+h+StgY2CfELeUBlvm0glQyeB5iJ+pKfoekiyBe7ZTsLb4EUaCML9xEmwScbx1K/bF5KbTvp6XfH5VY6A82EXQpu/MoSD+XUauN021yObSara2L0E3/hXYHckNN9Yqy1moG02BpRWkpwoHS2W8nwc9MtN78A5c+4l3wryTjho2Kdk1Na8olF3HGAV1Ke5AkioNH463CkeKPfFPP2SKmn9hb9K0XnessF79sd8dd+UP/8CyQLlTOOIAAAAASUVORK5CYII="
+                                                                    width="16" height="16"
+                                                                    style="width:16px;height:16px;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%"
+                                                                    shrinktofit="">
+                                                            </div>
+                                                        </td>
+                                                        <td
+                                                            style="box-sizing:content-box;vertical-align:middle;padding-left:8px;padding-right:0">
+                                                            <div
+                                                                style="color:#000000;font-family:&quot;Helvetica Neue&quot;, &quot;Arial Nova&quot;, &quot;Nimbus Sans&quot;, Arial, sans-serif;font-weight:normal;padding:0px 0px 0px 0px">
+                                                                <a id="signature-email" class="moz-txt-link-abbreviated"
+                                                                    href="mailto:"></a>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div style="height:4px"></div>
+                                        <div style="padding:0px 0px 0px 0px">
+                                            <table align="center" width="100%" cellpadding="0" border="0"
+                                                style="table-layout:fixed;border-collapse:collapse">
+                                                <tbody style="width:100%">
+                                                    <tr style="width:100%">
+                                                        <td
+                                                            style="box-sizing:content-box;vertical-align:middle;padding-left:0;padding-right:8px;width:16px">
+                                                            <div style="padding:0px 0px 0px 0px">
+                                                                <img alt="Phone icon"
+                                                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACLklEQVQ4T4WT32uNcRzHX+/v93m2YbbonDMNpbTiTpREc7aMWllauJBdoP0BaxdcKReSwoUfNZJY7UaMG7Is28TNyg3lRiMubUeJFmfPj48em7Nkm9fFc/F9Xr16fy++ImNNc97HwXZI65BLnGkiKqVvYCz+/X8JRGNLLoy4ZtAG/AS8jHLq1JtMjj6omIsgny+2C/XLOK1ALy22ZSYuYHyNSxz+3wr5XLFD0k05HYg+j45nh75QvKFUG+Na9vNxLFu1KAoKrbswu2+m7qQ0+nh2VestYevi+mUdTDwpV+wFEKt3rw+8GwbuxFNj54NcsVVSv8FgPDXWC1jFXgDBtjDM1w4Yqo+ry51hubrPYKeXay9PjryvmIug7OMLLV0yu4R8pyzdbNg5M3di7kpL8jtAw75CkM48EryP5HuCNLmB2CipK5ocfT3nLshsIFuRKx6RdFVwypl/kSgZAGpIXU8cBOPeZjpJtRNHIEt/GAwlUxquBNjQUuOnuSis06A7MPchkV0GtgBvgK3AO4xpRA7I4Tg+H8hY05wPEncd2GGmk4mvGg6SqAvZIWQPY1MfU9/L1fkVG2I0JHT770BGYU+Dt+Ss4JBJ97zsykwSfaK0dxrOpH+cgHgE3OC/gYzGjuXhzLejJvWC1cncs9TZU2fp2yihFIZuLWZ3zdS3cGAWsaptfeijgyYdAGsCyeCnoCp7K4JjSwXmye1aGVLdlGKb5KwRwyu1kejL81e/ACDo3gWQALfUAAAAAElFTkSuQmCC"
+                                                                    width="16" height="16"
+                                                                    style="width:16px;height:16px;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%"
+                                                                    shrinktofit="">
+                                                            </div>
+                                                        </td>
+                                                        <td
+                                                            style="box-sizing:content-box;vertical-align:middle;padding-left:8px;padding-right:0">
+                                                            <div id="signature-phone"
+                                                                style="color:#000000;font-weight:normal;padding:0px 0px 0px 0px">
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+        </tbody>
+
+    </div>
+
+    <div
+        style="display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;margin-top:1rem; margin-bottom: 1rem">
+        <button id="copy-signature-button" type="button"
+            style="padding:0.625rem 0.875rem;border-radius:0.5rem;background-color: #c6d3f5;">
+            Click để copy
+        </button>
+        <span id="copy-signature-status" role="status" aria-live="polite"></span>
+    </div>
+
+    <div style="display: flex;flex-direction: column;gap: 0.5rem;margin-bottom: 2rem;">
+        <p><b>Hướng dẫn sử dụng:</b></p>
+        <p><b>Bước 1. </b>Nhập thông tin bên trên rồi bấm copy. Với thành viên, nhập Department of X. Có Communications
+            (truyền thông), External Affairs (đối ngoại), Research (chuyên môn), Events & Logistics (tổ chức), Data
+            Science Hub. Với BĐH, để là Head hoặc Vice Head of X.</p>
+        <p><b>Bước 2. </b>Sau khi copy xong, bấm cài đặt (thanh ngang trên cùng màn hình, phía bên tay phải, hình bánh
+            răng cưa) > Chung (General) > Kéo xuống Chữ ký (Signature). Bấm vào dấu cộng tạo chữ ký mới, đặt tên bất kỳ,
+            và paste vào ô bên cạnh.</p>
+        <p><b>Bước 3. </b>Ngay bên dưới, phần chữ ký mặc định (Signature deaults), chọn chữ ký vừa chọn cho phần email
+            mới (for new email use). Phần bên cạnh là cho email forward, có hay không cũng được.</p>
+        <p><b>Bước 4. </b>Kéo xuống dưới cùng và bấm lưu (Save changes).</p>
+    </div>
+    <script>
+        const SIGNATURE_DEFAULTS = {
+            name: "Jane Doe",
+            role: "Department of External Affairs",
+            email: "doejane.cte.g6@gmail.com",
+            phone: "(+84) 123465789"
+        };
+
+        const EMAIL_TEMPLATE = `<tbody><tr style="width:100%"><td><div style="padding:16px 24px 16px 24px"><table align="center" width="100%" cellpadding="0" border="0" style="table-layout:fixed;border-collapse:collapse"><tbody style="width:100%"><tr style="width:100%"><td style="box-sizing:content-box;vertical-align:top;padding-left:0;padding-right:12px;width:60px"><div style="padding:0px 0px 0px 0px"><a href="https://www.facebook.com/cteftu" style="text-decoration:none" target="_blank"><img alt="Club of Technology in Economics logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAYAAAA5ZDbSAAACt0lEQVR4Xu3bMW5TQRSF4bkJHURCCBc0LIQCXLAYtoBoQaJmOVQWFdugCpJ7qoRBkaLpzlGuMuN5jP+ve69JwtX5nSLEk92+FiwrOPDaOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiOPDiBh24/iwlDu1xsFrLh4jyvL3ooJb6J0p8ay9Gq/VNiXjbnjsZdODy9eZ4+NieBrt8+e5XRLxuLzqopfy+PR5etReDXez2ny5K+dxedMKBBQ7sseAkFmyQaI1ECyTaI9FJJNog0RqJFki0R6KTSLRBojUSLZBoj0QnkWiDRGskWiDRHolOItEGidZItECiPRKdRKINEq2RaIFEeyQ6iUQbJFoj0QKJ9kh0Eok2SLRGogUS7ZHoJBJtzEz03ddu38jjPIuIF+2pExItPDTRg/5vVzccWODA3tl8BrPgE5j5GcyBT4ADa3wGC3wGe3wGbwQLFliwx4I3ggULLNhjwRvBggUW7LHgjWDBAgv2WPBGsGCBBXsseCNYsMCCPRa8ESxYYMHe2Sz4cre/bj/141xFKU/bUycsWHjognvhz2aNmX/R0QsHNjiwRqIFEu2dzS9ZvZBog0RrJFog0R6JTiLRBonWSLRAoj0SnUSiDRKtkWiBRHskOolEGyRaI9ECifZIdBKJNki0RqIFEu2R6CQSbZBojUQLJNoj0Ukk2iDRGokWSLRHopNItEGitSGJrrX+qBHf24uO/h4PX9rDvVMe+G5p7Qt3FLXuI+J9e9HJkAOPdHM8RHu4d8oD/2//XhxYUL9kceDBWHAOCxZY8CQsOIcFCyx4Ehacw4IFFjwJC85hwQILnoQF57BggQVPwoJzWLDAgidhwTksWGDBk7DgHBYssOBJWHAOCxZY8CQsOOcfET/U9dFSW2oAAAAASUVORK5CYII=" width="120" height="120" style="width:120px;height:120px;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%"></a></div></td><td style="box-sizing:content-box;vertical-align:top;padding-left:12px;padding-right:0;width:200px"><h2 style="color:#041540;font-weight:bold;margin:0;font-family:Charter, &quot;Bitstream Charter&quot;, &quot;Sitka Text&quot;, Cambria, serif;font-size:24px;padding:0px 24px 0px 24px"></h2><div style="color:#041540;font-size:24px;font-family:&quot;Iowan Old Style&quot;, &quot;Palatino Linotype&quot;, &quot;URW Palladio L&quot;, P052, serif;font-weight:bold;padding:0px 0px 0px 0px">%name%</div><div style="color:#041540;font-family:&quot;Helvetica Neue&quot;, &quot;Arial Nova&quot;, &quot;Nimbus Sans&quot;, Arial, sans-serif;font-weight:bold;padding:0px 0px 0px 0px">%role%</div><div style="color:#000000;font-weight:normal;padding:4px 0px 0px 0px"> Club of Technology in Economics <br> Foreign Trade University </div><div style="padding:8px 0px 8px 0px"><hr style="width:100%;border:none;border-top:1px solid #CCCCCC;margin:0"> </div><div style="padding:0px 0px 0px 0px"><table align="center" width="100%" cellpadding="0" border="0" style="table-layout:fixed;border-collapse:collapse"><tbody style="width:100%"><tr style="width:100%"><td style="box-sizing:content-box;vertical-align:middle;padding-left:0;padding-right:8px;width:16px"><div style="padding:0px 0px 0px 0px"><img alt="Email icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABu0lEQVQ4T6WTvWsUQRyGn3d29zYBTUDuksaACP4B1orecYWQysJgbMQijZVNME3A+JEioDZRRC1SmSZqIyKiyV2njUVsbKwkEcxHEVH07nbnJ+ddFoKXS8CnGYZ532cYZkb8J2oNU47+t/3Eca4134OIhNV0C6qJYCQXFdYvG1wCegHLgrthpIgXSYMZhQOlE5gtGLx2xrIhlwU7IMybsyFMFw3GFeRPX5D0EHEjydXus/LuV5buSDEM8pyTeIA0qyBfHJWYA/OY3shsurFZ+gBTPuu0iQunjiW4q81zgx1EurktuAs2iziLcRi4l0R6zNfqxt9moXgggvMGE2AGmjMYk+zJtuC2UzBch2+h+StgY2CfELeUBlvm0glQyeB5iJ+pKfoekiyBe7ZTsLb4EUaCML9xEmwScbx1K/bF5KbTvp6XfH5VY6A82EXQpu/MoSD+XUauN021yObSara2L0E3/hXYHckNN9Yqy1moG02BpRWkpwoHS2W8nwc9MtN78A5c+4l3wryTjho2Kdk1Na8olF3HGAV1Ke5AkioNH463CkeKPfFPP2SKmn9hb9K0XnessF79sd8dd+UP/8CyQLlTOOIAAAAASUVORK5CYII=" width="16" height="16" style="width:16px;height:16px;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%" shrinktofit=""></div></td><td style="box-sizing:content-box;vertical-align:middle;padding-left:8px;padding-right:0"><div style="color:#000000;font-family:&quot;Helvetica Neue&quot;, &quot;Arial Nova&quot;, &quot;Nimbus Sans&quot;, Arial, sans-serif;font-weight:normal;padding:0px 0px 0px 0px"><a class="moz-txt-link-abbreviated" href="mailto:%mail%">%mail%</a> </div></td></tr></tbody></table></div><div style="height:4px"></div><div style="padding:0px 0px 0px 0px"><table align="center" width="100%" cellpadding="0" border="0" style="table-layout:fixed;border-collapse:collapse"><tbody style="width:100%"><tr style="width:100%"><td style="box-sizing:content-box;vertical-align:middle;padding-left:0;padding-right:8px;width:16px"><div style="padding:0px 0px 0px 0px"><img alt="Phone icon" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACLklEQVQ4T4WT32uNcRzHX+/v93m2YbbonDMNpbTiTpREc7aMWllauJBdoP0BaxdcKReSwoUfNZJY7UaMG7Is28TNyg3lRiMubUeJFmfPj48em7Nkm9fFc/F9Xr16fy++ImNNc97HwXZI65BLnGkiKqVvYCz+/X8JRGNLLoy4ZtAG/AS8jHLq1JtMjj6omIsgny+2C/XLOK1ALy22ZSYuYHyNSxz+3wr5XLFD0k05HYg+j45nh75QvKFUG+Na9vNxLFu1KAoKrbswu2+m7qQ0+nh2VestYevi+mUdTDwpV+wFEKt3rw+8GwbuxFNj54NcsVVSv8FgPDXWC1jFXgDBtjDM1w4Yqo+ry51hubrPYKeXay9PjryvmIug7OMLLV0yu4R8pyzdbNg5M3di7kpL8jtAw75CkM48EryP5HuCNLmB2CipK5ocfT3nLshsIFuRKx6RdFVwypl/kSgZAGpIXU8cBOPeZjpJtRNHIEt/GAwlUxquBNjQUuOnuSis06A7MPchkV0GtgBvgK3AO4xpRA7I4Tg+H8hY05wPEncd2GGmk4mvGg6SqAvZIWQPY1MfU9/L1fkVG2I0JHT770BGYU+Dt+Ss4JBJ97zsykwSfaK0dxrOpH+cgHgE3OC/gYzGjuXhzLejJvWC1cncs9TZU2fp2yihFIZuLWZ3zdS3cGAWsaptfeijgyYdAGsCyeCnoCp7K4JjSwXmye1aGVLdlGKb5KwRwyu1kejL81e/ACDo3gWQALfUAAAAAElFTkSuQmCC" width="16" height="16" style="width:16px;height:16px;outline:none;border:none;text-decoration:none;vertical-align:middle;display:inline-block;max-width:100%" shrinktofit=""></div></td><td style="box-sizing:content-box;vertical-align:middle;padding-left:8px;padding-right:0"><div style="color:#000000;font-weight:normal;padding:0px 0px 0px 0px">%phone% </div></td></tr></tbody></table></div></td></tr></tbody></table></div></td></tr></tbody>`
+
+        const nameInput = document.getElementById("signature-name-input");
+        const roleInput = document.getElementById("signature-role-input");
+        const emailInput = document.getElementById("signature-email-input");
+        const phoneInput = document.getElementById("signature-phone-input");
+        const nameLine = document.getElementById("signature-name");
+        const roleLine = document.getElementById("signature-role");
+        const emailLink = document.getElementById("signature-email");
+        const phoneLine = document.getElementById("signature-phone");
+        const copyButton = document.getElementById("copy-signature-button");
+        const copyStatus = document.getElementById("copy-signature-status");
+
+        nameInput.value = SIGNATURE_DEFAULTS.name;
+        roleInput.value = SIGNATURE_DEFAULTS.role;
+        emailInput.value = SIGNATURE_DEFAULTS.email;
+        phoneInput.value = SIGNATURE_DEFAULTS.phone;
+
+        function updateSignature() {
+            nameLine.textContent = nameInput.value;
+            roleLine.textContent = roleInput.value;
+            emailLink.textContent = emailInput.value;
+            emailLink.href = `mailto:${emailInput.value}`;
+            phoneLine.textContent = phoneInput.value;
+        }
+
+        [nameInput, roleInput, emailInput, phoneInput].forEach((input) => {
+            input.addEventListener("input", updateSignature);
+        });
+
+        function escapeHtml(value) {
+            return value.replace(/[&<>"']/g, (character) => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        copyButton.addEventListener("click", async () => {
+            const html = EMAIL_TEMPLATE
+                .replaceAll("%name%", () => escapeHtml(nameInput.value))
+                .replaceAll("%role%", () => escapeHtml(roleInput.value))
+                .replaceAll("%mail%", () => escapeHtml(emailInput.value))
+                .replaceAll("%phone%", () => escapeHtml(phoneInput.value));
+            const plainText = [
+                nameInput.value,
+                roleInput.value,
+                "Club of Technology in Economics",
+                "Foreign Trade University",
+                emailInput.value,
+                phoneInput.value
+            ].join("\n");
+
+            try {
+                await navigator.clipboard.write([new ClipboardItem({
+                    "text/html": new Blob([html], { type: "text/html" }),
+                    "text/plain": new Blob([plainText], { type: "text/plain" })
+                })]);
+                copyStatus.textContent = "Đã sao chép chữ ký.";
+            } catch (error) {
+                console.error("Could not copy signature:", error);
+                copyStatus.textContent = "Không thể sao chép. Hãy cho phép quyền clipboard và mở trang qua HTTPS hoặc localhost.";
+            }
+        });
+
+        updateSignature();
+    </script>
+</body>
+
+</html>
